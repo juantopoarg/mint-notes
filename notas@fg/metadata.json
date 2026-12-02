@@ -1,0 +1,8 @@
+{
+    "uuid": "notas@fg",
+    "name": "Notas",
+    "description": "Gestor de notas con texto y checklists, grupos y papelera de reciclaje",
+    "version": "1.1",
+    "max-instances": 1,
+    "prevent-decorations": true
+}

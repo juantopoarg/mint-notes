@@ -1,0 +1,62 @@
+{
+    "width": {
+        "type": "spinbutton",
+        "default": 360,
+        "min": 280,
+        "max": 700,
+        "step": 10,
+        "units": "px",
+        "description": "Ancho del desklet"
+    },
+    "list-height": {
+        "type": "spinbutton",
+        "default": 340,
+        "min": 120,
+        "max": 900,
+        "step": 10,
+        "units": "px",
+        "description": "Alto de la lista de notas"
+    },
+    "opacity": {
+        "type": "scale",
+        "default": 0.6,
+        "min": 0.2,
+        "max": 1.0,
+        "step": 0.05,
+        "show-value": true,
+        "description": "Opacidad del fondo"
+    },
+    "purge-days": {
+        "type": "spinbutton",
+        "default": 30,
+        "min": 0,
+        "max": 365,
+        "step": 1,
+        "units": "días",
+        "description": "Vaciar la papelera automáticamente (0 = nunca)"
+    },
+    "updates-header": {
+        "type": "header",
+        "description": "Actualizaciones automáticas (GitHub)"
+    },
+    "auto-update": {
+        "type": "switch",
+        "default": true,
+        "description": "Buscar y aplicar actualizaciones automáticamente"
+    },
+    "update-hours": {
+        "type": "spinbutton",
+        "default": 12,
+        "min": 1,
+        "max": 168,
+        "step": 1,
+        "units": "horas",
+        "description": "Frecuencia de búsqueda",
+        "dependency": "auto-update"
+    },
+    "check-now": {
+        "type": "button",
+        "description": "Buscar actualización ahora",
+        "callback": "checkUpdateNow"
+    }
+}

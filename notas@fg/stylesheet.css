@@ -1,0 +1,176 @@
+/* Notas — desklet para Cinnamon. Estética "vidrio" similar al desklet del clima. */
+
+.notas-card {
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    padding: 18px;
+    spacing: 10px;
+    color: #ffffff;
+    font-family: "Inter", "Noto Sans", "Cantarell", sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Encabezado */
+.notas-header { spacing: 8px; padding-bottom: 6px; }
+.notas-title { font-size: 24px; font-weight: bold; color: #ffffff; }
+.notas-subtitle { font-size: 12px; color: rgba(255, 255, 255, 0.68); }
+
+.notas-icon { color: #ffffff; }
+
+.notas-iconbtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background-color: rgba(40, 110, 130, 0.45);
+    border: 1px solid rgba(120, 220, 240, 0.35);
+    color: #ffffff;
+}
+.notas-iconbtn:hover { background-color: rgba(60, 150, 175, 0.70); }
+.notas-iconbtn:active { background-color: rgba(60, 150, 175, 0.90); }
+
+/* Grupos */
+.notas-grouprow { spacing: 6px; }
+.notas-pills { spacing: 6px; padding-bottom: 2px; }
+.notas-pill {
+    padding: 4px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+}
+.notas-pill:hover { background-color: rgba(255, 255, 255, 0.14); }
+.notas-pill-active {
+    background-color: rgba(70, 170, 200, 0.45);
+    border: 1px solid rgba(140, 230, 250, 0.60);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Lista */
+.notas-scroll { }
+.notas-scroll StScrollBar { width: 8px; padding: 0 0 0 2px; }
+.notas-scroll StScrollBar StBin#trough { background-color: transparent; }
+.notas-scroll StScrollBar StButton#vhandle,
+.notas-scroll StScrollBar StButton#hhandle {
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+.notas-pills-scroll StScrollBar { height: 5px; }
+.notas-pills-scroll StScrollBar StBin#trough { background-color: transparent; }
+.notas-pills-scroll StScrollBar StButton#hhandle {
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.30);
+}
+
+.notas-list { spacing: 8px; }
+
+.notas-box {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    padding: 10px 12px;
+    spacing: 6px;
+}
+
+.notas-note-top { spacing: 4px; }
+.notas-note-title { font-size: 14px; font-weight: bold; color: #ffffff; }
+.notas-note-text { font-size: 13px; color: rgba(255, 255, 255, 0.88); }
+.notas-meta { font-size: 11px; color: rgba(255, 255, 255, 0.58); }
+.notas-section { font-size: 11px; font-weight: bold; color: rgba(255, 255, 255, 0.60); padding-top: 2px; }
+
+/* Tareas */
+.notas-item-row { spacing: 8px; }
+.notas-item { font-size: 13px; color: #ffffff; }
+.notas-item-done { color: rgba(255, 255, 255, 0.50); text-decoration: line-through; }
+
+.notas-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #06222b;
+    font-size: 12px;
+    font-weight: bold;
+}
+.notas-check:hover { border-color: rgba(140, 230, 250, 0.95); }
+.notas-check-done {
+    background-color: rgba(100, 215, 195, 0.90);
+    border: 1px solid rgba(160, 240, 225, 0.95);
+}
+
+.notas-mini {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.75);
+}
+.notas-mini:hover { background-color: rgba(255, 255, 255, 0.18); }
+.notas-mini-danger {
+    background-color: rgba(200, 60, 60, 0.60);
+    border: 1px solid rgba(255, 150, 150, 0.65);
+}
+
+.notas-link {
+    font-size: 11px;
+    color: rgba(150, 235, 250, 0.90);
+    padding: 2px 0;
+}
+.notas-link:hover { color: #ffffff; }
+
+/* Entradas de texto */
+.notas-entry {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: #ffffff;
+    caret-color: #ffffff;
+    caret-size: 1px;
+    selection-background-color: rgba(100, 200, 230, 0.55);
+    selected-color: #ffffff;
+    font-size: 13px;
+}
+.notas-entry:focus { border-color: rgba(140, 230, 250, 0.85); }
+.notas-entry .hint-text { color: rgba(255, 255, 255, 0.45); }
+.notas-entry-multi { min-height: 80px; }
+
+/* Botones anchos (como "Ver por franja" del clima) */
+.notas-btn {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+.notas-btn:hover { background-color: rgba(255, 255, 255, 0.16); }
+.notas-btn-primary {
+    background-color: rgba(40, 120, 145, 0.55);
+    border: 1px solid rgba(120, 220, 240, 0.45);
+}
+.notas-btn-primary:hover { background-color: rgba(60, 155, 185, 0.75); }
+.notas-btn-danger {
+    background-color: rgba(200, 60, 60, 0.55);
+    border: 1px solid rgba(255, 150, 150, 0.60);
+}
+.notas-btn-danger:hover { background-color: rgba(220, 80, 80, 0.75); }
+.notas-btn-small {
+    padding: 4px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 11px;
+    text-align: center;
+}
+.notas-btn-small:hover { background-color: rgba(255, 255, 255, 0.16); }
+
+.notas-footer { spacing: 8px; }
+.notas-btnrow { spacing: 8px; }
+.notas-sep { height: 1px; background-color: rgba(255, 255, 255, 0.20); }
+.notas-status { font-size: 11px; color: rgba(255, 255, 255, 0.60); text-align: center; }
+.notas-empty { font-size: 13px; color: rgba(255, 255, 255, 0.65); text-align: center; padding: 22px 10px; }
