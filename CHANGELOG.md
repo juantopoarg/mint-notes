@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2
+- Sección "Acerca de" dentro del desklet: link al repositorio y donación.
+- README: sección de donación.
+
 ## 1.1
 - Actualizaciones automáticas desde este repositorio (configurables en los ajustes del desklet).
 - Botón "Buscar actualización ahora" en los ajustes.

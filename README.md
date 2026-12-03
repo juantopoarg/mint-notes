@@ -19,6 +19,7 @@ Si no aparece: `Alt+F2`, escribir `r`, Enter.
 - Grupos: botones `+` y lápiz junto a las pestañas de grupo.
 - Tareas: casilla para marcar como hecha (tachada), `×` para borrar (va a la papelera).
 - Papelera: restaurar, eliminar definitivamente o vaciar. Vaciado automático configurable.
+- Botón de información (ⓘ) en la vista expandida: sección "Acerca de" con el link al repositorio y la donación.
 
 ## Actualizaciones automáticas
 
@@ -31,3 +32,9 @@ Si tras actualizar no se ven los cambios: `Alt+F2`, `r`, Enter.
 ## Datos
 
 Las notas se guardan en `~/.local/share/notas-desklet/notas.json`, fuera de la carpeta del desklet: actualizar o reinstalar no las toca. Backups de versiones anteriores del código: `~/.local/share/notas-desklet/backup/`.
+
+## Donation
+
+**Donation:** If this project help you, you can give me a tip :)
+
+[![Donate](https://i.imgur.com/6pMw6P6.png)](https://www.paypal.com/donate/?hosted_button_id=Q9VZZG5U83NC8)

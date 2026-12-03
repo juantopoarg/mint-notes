@@ -14,9 +14,16 @@ const Mainloop = imports.mainloop;
 const Main = imports.ui.main;
 const Gio = imports.gi.Gio;
 const Extension = imports.ui.extension;
+const Util = imports.misc.util;
+const GdkPixbuf = imports.gi.GdkPixbuf;
 
 const DATA_DIR = GLib.build_filenamev([GLib.get_user_data_dir(), 'notas-desklet']);
 const DATA_FILE = GLib.build_filenamev([DATA_DIR, 'notas.json']);
+const REPO_URL = 'https://github.com/juantopoarg/mint-notes';
+const DONATE_URL = 'https://www.paypal.com/donate/?hosted_button_id=Q9VZZG5U83NC8';
+const DONATE_IMG = 'https://i.imgur.com/6pMw6P6.png';
+const DONATE_TEXT = 'If this project help you, you can give me a tip :)';
+const DONATE_FILE = GLib.build_filenamev([DATA_DIR, 'donate.png']);
 
 const REPO_RAW = 'https://raw.githubusercontent.com/juantopoarg/mint-notes/main/notas%40fg/';
 const UPDATE_FILES = ['desklet.js', 'stylesheet.css', 'settings-schema.json', 'metadata.json'];
@@ -110,6 +117,7 @@ NotasDesklet.prototype = {
         this._updTimer = 0;
         this._updFirst = 0;
         this._updatedTo = '';
+        this._imgTried = false;
 
         this.settings = new Settings.DeskletSettings(this, metadata.uuid, desklet_id);
         const IN = Settings.BindingDirection.IN;
@@ -743,6 +751,7 @@ NotasDesklet.prototype = {
             this._tgt = this._ovCard;
             this._buildHeader(cw, true);
             if (this._view === 'trash') this._buildTrash(cw);
+            else if (this._view === 'about') this._buildAbout(cw);
             else this._buildMain(cw);
             this._centerOverlay(W);
         }
@@ -768,14 +777,17 @@ NotasDesklet.prototype = {
     _buildHeader: function(cw, full) {
         const d = this._data;
         const trash = full && this._view === 'trash';
+        const about = full && this._view === 'about';
 
         const row = new St.BoxLayout({ style_class: 'notas-header' });
         const col = new St.BoxLayout({ vertical: true, x_expand: true, y_align: Clutter.ActorAlign.CENTER });
-        col.add_child(this._label(trash ? 'Papelera' : 'Notas', 'notas-title', 0, false));
+        col.add_child(this._label(trash ? 'Papelera' : (about ? 'Acerca de' : 'Notas'), 'notas-title', 0, false));
 
         let sub;
         if (trash) {
             sub = plural(this._trashCount(), 'elemento', 'elementos');
+        } else if (about) {
+            sub = 'Notas · versión ' + this.metadata.version;
         } else {
             const all = this._groupId === '*';
             let pending = 0;
@@ -785,12 +797,23 @@ NotasDesklet.prototype = {
             });
             sub = (all ? 'Todas las notas' : this._groupName(this._groupId)) + ' · ' + plural(pending, 'pendiente', 'pendientes');
         }
-        col.add_child(this._label(sub, 'notas-subtitle', cw - 100, false));
+        col.add_child(this._label(sub, 'notas-subtitle', cw - (full ? 152 : 100), false));
         row.add_child(col);
 
         row.add_child(this._ibtn(this._expanded ? 'pan-up-symbolic' : 'pan-down-symbolic', 'notas-iconbtn', () => this._toggleExpand(), 16));
 
-        if (trash) {
+        if (full) {
+            row.add_child(this._ibtn('dialog-information-symbolic', 'notas-iconbtn', () => {
+                this._do(() => {
+                    this._finishEdit(true, true);
+                    this._groupForm = null;
+                    this._imgTried = false;
+                    this._view = this._view === 'about' ? 'main' : 'about';
+                }, true);
+            }, 16));
+        }
+
+        if (trash || about) {
             row.add_child(this._ibtn('go-previous-symbolic', 'notas-iconbtn', () => {
                 this._do(() => { this._view = 'main'; }, true);
             }, 16));
@@ -1040,6 +1063,99 @@ NotasDesklet.prototype = {
         brow.add_child(this._btn('Cancelar', 'notas-btn', () => this._finishEdit(false), bwid));
         box.add_child(brow);
         return box;
+    },
+
+    // ───────────────────────── Acerca de ─────────────────────────
+
+    _openUrl: function(url) {
+        try { Util.spawn(['xdg-open', url]); } catch (e) { global.logError('notas@fg: no se pudo abrir ' + url + ': ' + e); }
+    },
+
+    _fetchDonateImage: function() {
+        try {
+            GLib.mkdir_with_parents(DATA_DIR, 493);
+            const tmp = DONATE_FILE + '.tmp';
+            const proc = Gio.Subprocess.new(
+                ['curl', '-fsSL', '--proto', '=https', '--max-time', '20', '-o', tmp, DONATE_IMG],
+                Gio.SubprocessFlags.STDERR_SILENCE);
+            proc.wait_async(null, (p, res) => {
+                try {
+                    p.wait_finish(res);
+                    if (p.get_successful()) {
+                        GdkPixbuf.Pixbuf.new_from_file(tmp);   // valida que sea una imagen
+                        Gio.File.new_for_path(tmp).move(Gio.File.new_for_path(DONATE_FILE), Gio.FileCopyFlags.OVERWRITE, null, null);
+                        if (this._expanded && this._view === 'about') this._render();
+                    }
+                } catch (e) {}
+            });
+        } catch (e) {}
+    },
+
+    _donateImage: function(iw) {
+        let w = 0, h = 0;
+        try {
+            if (GLib.file_test(DONATE_FILE, GLib.FileTest.EXISTS)) {
+                const pb = GdkPixbuf.Pixbuf.new_from_file(DONATE_FILE);
+                w = pb.get_width();
+                h = pb.get_height();
+            }
+        } catch (e) { w = 0; h = 0; }
+        if (w > 0 && h > 0) {
+            const sc = Math.min(1, iw / w);
+            const dw = Math.round(w * sc), dh = Math.round(h * sc);
+            const b = new St.Button({
+                reactive: true, track_hover: true, can_focus: true,
+                style: 'background-image: url("' + DONATE_FILE + '"); background-size: ' + dw + 'px ' + dh + 'px;'
+            });
+            b.set_size(dw, dh);
+            b.connect('clicked', () => this._openUrl(DONATE_URL));
+            return b;
+        }
+        if (!this._imgTried) {
+            this._imgTried = true;
+            this._fetchDonateImage();
+        }
+        return null;
+    },
+
+    _buildAbout: function(cw) {
+        const bw = cw - 14;
+        const iw = bw - 26;
+        const sv = this._scroll(cw, this._listH() + 38, false);
+        const list = new St.BoxLayout({ vertical: true, style_class: 'notas-list' });
+        list.set_width(bw);
+
+        const box = new St.BoxLayout({ vertical: true, style_class: 'notas-box' });
+        box.set_width(bw);
+        box.add_child(this._label('Notas para Cinnamon', 'notas-note-title', iw, false));
+        box.add_child(this._label('Versión ' + this.metadata.version, 'notas-meta', iw, false));
+        box.add_child(this._label('Notas con texto y checklists, grupos y papelera de reciclaje.', 'notas-note-text', iw, true));
+        list.add_child(box);
+
+        const rbox = new St.BoxLayout({ vertical: true, style_class: 'notas-box' });
+        rbox.set_width(bw);
+        rbox.add_child(this._label('REPOSITORIO', 'notas-section', iw, false));
+        rbox.add_child(this._label(REPO_URL.replace('https://', ''), 'notas-note-text', iw, false));
+        rbox.add_child(this._btn('Abrir en GitHub', 'notas-btn-small', () => this._openUrl(REPO_URL), iw));
+        list.add_child(rbox);
+
+        const dbox = new St.BoxLayout({ vertical: true, style_class: 'notas-box' });
+        dbox.set_width(bw);
+        dbox.add_child(this._label('DONATION', 'notas-section', iw, false));
+        dbox.add_child(this._label(DONATE_TEXT, 'notas-note-text', iw, true));
+        const img = this._donateImage(iw);
+        if (img) {
+            img.set_x_align(Clutter.ActorAlign.START);
+            dbox.add_child(img);
+        }
+        dbox.add_child(this._btn('Donar con PayPal', 'notas-btn notas-btn-primary', () => this._openUrl(DONATE_URL), iw));
+        list.add_child(dbox);
+
+        this._addToScroll(sv, list);
+        this._tgt.add_child(sv);
+
+        this._tgt.add_child(new St.Widget({ style_class: 'notas-sep' }));
+        this._tgt.add_child(this._btn('‹  Volver', 'notas-btn', () => this._do(() => { this._view = 'main'; }, true), cw));
     },
 
     // ───────────────────────── Papelera ─────────────────────────
